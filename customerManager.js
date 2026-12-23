@@ -17,6 +17,7 @@ export function getCustomerInput(){
         customer = {fullName:fullName,balance:balance,isActive:isActive,accountType:types[accountType]};
     }
     customers[getNextID(customers)]=customer;
+    console.log('Customer created successfully');
 }
 
 function getNextID(customers){
