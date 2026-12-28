@@ -1,6 +1,6 @@
 import readlineSync from 'readline-sync';
 
-export const customers={};
+export const customers=[];
 
 
 export function getCustomerInput(){
@@ -14,12 +14,14 @@ export function getCustomerInput(){
         isActive = true;
         const types = ['Regular','Premium','Student'];
         accountType = readlineSync.keyInSelect(types,'please enter account type:');
-        customer = {fullName:fullName,balance:balance,isActive:isActive,accountType:types[accountType]};
+        customer = {id:getNextID(customers),fullName:fullName,balance:balance,isActive:isActive,accountType:types[accountType]};
     }
-    customers[getNextID(customers)]=customer;
+    customers.push(customer);
+    console.log(customer);
     console.log('Customer created successfully');
 }
 
 function getNextID(customers){
-    return Math.max(Object.keys(customers)!=null ? Object.keys(customers) : [0])+1;
+    const loc = customers.length-1;
+    return loc>=0 ? customers[loc].id+1 : 1;
 }

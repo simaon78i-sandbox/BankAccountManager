@@ -1,5 +1,6 @@
 import readlineSync from 'readline-sync';
 import {getCustomerInput,customers} from './customerManager.js';
+import { deposit } from './customerLogic.js';
 
 
 
@@ -18,7 +19,8 @@ function main(){
                     console.log(customers);
                     break;
                 case 2:
-                    
+                    deposit()
+                    break;
                 case 3:
                     
                 case 4:
