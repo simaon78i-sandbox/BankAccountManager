@@ -1,6 +1,6 @@
 import readlineSync from 'readline-sync';
-import {getCustomerInput,customers} from './customerManager.js';
-import { deposit,withdraw } from './customerLogic.js';
+import {getCustomerInput,customers,closeAccount} from './customerManager.js';
+import { deposit,withdraw,searchCustomer,showStatistics } from './customerLogic.js';
 
 
 
@@ -25,10 +25,14 @@ function main(){
                     withdraw();
                     break;
                 case 4:
-                    
+                    searchCustomer();
+                    break;
                 case 5:
-                    
+                    closeAccount();
+                    break;
                 case 6:
+                    showStatistics();
+                    break;
             }
     }
 }

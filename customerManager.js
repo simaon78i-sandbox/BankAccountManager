@@ -1,4 +1,5 @@
 import readlineSync from 'readline-sync';
+import {checkIdExists,searchCustomerById} from './helpers.js';
 
 export const customers=[];
 
@@ -24,4 +25,21 @@ export function getCustomerInput(){
 function getNextID(customers){
     const loc = customers.length-1;
     return loc>=0 ? customers[loc].id+1 : 1;
+}
+
+export function closeAccount(){
+    let id;
+    while(!id){
+        if(id !==undefined){
+            console.log('error:id in the wrong format.');
+        }
+        id = readlineSync.questionInt('please enter customer id: ',checkIdExists);
+    }
+    const customer = searchCustomerById(id);
+    if(!customer.isActive){
+        console.log('cannot close closed account.');
+        return;
+    }
+    customer.isActive = false;
+    console.log('Account closed successfully');
 }

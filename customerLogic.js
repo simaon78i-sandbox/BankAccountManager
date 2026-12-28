@@ -1,5 +1,6 @@
 import readlineSync from 'readline-sync';
 import { customers} from './customerManager.js';
+import {checkIdExists,searchCustomerById} from './helpers.js';
 
 export function deposit(){
     let id,amount;
@@ -41,17 +42,25 @@ export function withdraw(){
     console.log('Withdraw completed successfully');
 }
 
-function checkIdExists(id){
-    return id in (customers.map((c)=>c.id));
-}
 
-function searchCustomerById(id){
+export function searchCustomer(){
+    const param = readlineSync.question('enter name or id of the customer: ');
+    if (typeof param===Number){
+        return searchCustomerById(param);
+    } 
     for(const customer of customers){
-        if(customer.id===id){
-            if(customer.isActive == false){
-                return false;
-            }
-            return customer;
+        if(customer.fullName.toLocaleLowerCase() == param.toLocaleLowerCase()){
+            console.log(customer);
         }
     }
+}
+
+export function showStatistics(){
+    console.log('===== Statistics =====');
+    console.log(`Total Customers: ${customers.length}`);
+    console.log(`Active Accounts: ${customers.filter((c)=>c.isActive==true).length}`);
+    const totatMoney = customers.reduce((acc,c)=>acc+c.balance,0);
+    console.log(`Total Money: ${totatMoney}`);
+    console.log(`Average Balance: ${totatMoney/customers.length}`);
+    console.log(`Highest Balance: ${Math.max(...customers.map((c)=>c.balance))}`);
 }
